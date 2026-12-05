@@ -10,7 +10,7 @@ import AppBar from "@mui/material/AppBar";
 import Toolbar from "@mui/material/Toolbar";
 import IconButton from "@mui/material/IconButton";
 import Button from "@mui/material/Button";
-import Hidden from "@mui/material/Hidden";
+import Box from "@mui/material/Box";
 import Drawer from "@mui/material/Drawer";
 // @material-ui/icons
 import Menu from "@mui/icons-material/Menu";
@@ -68,17 +68,17 @@ export default function Header(props) {
         {leftLinks !== undefined ? brandComponent : null}
         <div className={classes.flex}>
           {leftLinks !== undefined ? (
-            <Hidden smDown implementation="css">
+            <Box sx={{ display: { xs: "none", md: "block" } }}>
               {leftLinks}
-            </Hidden>
+            </Box>
           ) : (
             brandComponent
           )}
         </div>
-        <Hidden smDown implementation="css">
+        <Box sx={{ display: { xs: "none", md: "block" } }}>
           {rightLinks}
-        </Hidden>
-        <Hidden mdUp>
+        </Box>
+        <Box sx={{ display: { xs: "block", md: "none" } }}>
           <IconButton
             color="inherit"
             aria-label="open drawer"
@@ -86,9 +86,9 @@ export default function Header(props) {
           >
             <Menu />
           </IconButton>
-        </Hidden>
+        </Box>
       </Toolbar>
-      <Hidden mdUp implementation="js">
+      <Box sx={{ display: { xs: "block", md: "none" } }}>
         <Drawer
           variant="temporary"
           anchor={"right"}
@@ -103,7 +103,7 @@ export default function Header(props) {
             {rightLinks}
           </div>
         </Drawer>
-      </Hidden>
+      </Box>
     </AppBar>
   );
 }

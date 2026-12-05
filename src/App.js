@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { Provider } from 'react-redux';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
-import { BrowserRouter as Router, Route, Switch } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import HomePage from './views/HomePage/HomePage.js';
 import LoginPage from './views/LoginPage/LoginPage.js';
 import Components from './views/Components/Components.js';
@@ -39,13 +39,13 @@ const App = ({ store }) => (
             color: "dark"
           }}
         />
-        <Switch>
-          <Route exact path="/" component={HomePage} />
-          <Route path="/login" component={LoginPage} />
-          <Route path="/components" component={Components} />
-          <Route path="/landing" component={LandingPage} />
-          <Route path="/profile" component={ProfilePage} />
-        </Switch>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/components" element={<Components />} />
+          <Route path="/landing" element={<LandingPage />} />
+          <Route path="/profile" element={<ProfilePage />} />
+        </Routes>
         <Footer />
       </Router>
     </ThemeProvider>
