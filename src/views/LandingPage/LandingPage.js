@@ -2,7 +2,7 @@ import React from "react";
 // nodejs library that concatenates classes
 import classNames from "classnames";
 // @material-ui/core components
-import { makeStyles } from "@material-ui/core/styles";
+import { makeStyles } from "@mui/styles";
 
 // @material-ui/icons
 
@@ -22,13 +22,10 @@ import WorkSection from "./Sections/WorkSection.js";
 
 import landingBg from "assets/img/landing-bg.jpg"
 
-const dashboardRoutes = [];
-
 const useStyles = makeStyles(styles);
 
-export default function LandingPage(props) {
+export default function LandingPage() {
   const classes = useStyles();
-  const { ...rest } = props;
   return (
     <div>
       <Parallax filter image={landingBg}>

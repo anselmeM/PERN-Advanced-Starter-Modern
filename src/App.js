@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { Provider } from 'react-redux';
+import { createTheme, ThemeProvider } from '@mui/material/styles';
 import { BrowserRouter as Router, Route, Switch } from 'react-router-dom';
 import HomePage from './views/HomePage/HomePage.js';
 import LoginPage from './views/LoginPage/LoginPage.js';
@@ -21,29 +22,33 @@ import "assets/scss/material-kit-react.scss";
 //   { path: "/", name: "Components", component: App }
 // ];
 
+const theme = createTheme();
+
 const App = ({ store }) => (
   <Provider store={store}>
-    <Router>
-      <ScrollToTop />
-      <Header
-        color="transparent"
-        brand="PERN Starter"
-        rightLinks={<HeaderLinks />}
-        fixed
-        changeColorOnScroll={{
-          height: 300,
-          color: "dark"
-        }}
-      />
-      <Switch>
-        <Route exact path="/" component={HomePage} />
-        <Route path="/login" component={LoginPage} />
-        <Route path="/components" component={Components} />
-        <Route path="/landing" component={LandingPage} />
-        <Route path="/profile" component={ProfilePage} />
-      </Switch>
-      <Footer />
-    </Router>
+    <ThemeProvider theme={theme}>
+      <Router>
+        <ScrollToTop />
+        <Header
+          color="transparent"
+          brand="PERN Starter"
+          rightLinks={<HeaderLinks />}
+          fixed
+          changeColorOnScroll={{
+            height: 300,
+            color: "dark"
+          }}
+        />
+        <Switch>
+          <Route exact path="/" component={HomePage} />
+          <Route path="/login" component={LoginPage} />
+          <Route path="/components" component={Components} />
+          <Route path="/landing" component={LandingPage} />
+          <Route path="/profile" component={ProfilePage} />
+        </Switch>
+        <Footer />
+      </Router>
+    </ThemeProvider>
   </Provider>
 );
 

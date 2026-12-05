@@ -4,7 +4,7 @@ import classNames from "classnames";
 // react components for routing our app without refresh
 import { Link } from "react-router-dom";
 // @material-ui/core components
-import { makeStyles } from "@material-ui/core/styles";
+import { makeStyles } from "@mui/styles";
 // @material-ui/icons
 // core components
 import GridContainer from "components/Grid/GridContainer.js";
@@ -31,9 +31,8 @@ import compBg from "assets/img/bg4.jpg"
 
 const useStyles = makeStyles(styles);
 
-export default function Components(props) {
+export default function Components() {
   const classes = useStyles();
-  const { ...rest } = props;
   return (
     <div>
       <Parallax image={compBg}>

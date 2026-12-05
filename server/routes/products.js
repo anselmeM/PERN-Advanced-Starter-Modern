@@ -1,65 +1,54 @@
-/* eslint-disable */
+const express = require("express");
+const db = require("../db");
 
-const express = require('express');
 const router = express.Router();
 
-const db = require('../db');
+router.get("/", asyncRoute(() => db.products.all()));
+router.get("/:userId/:name", asyncRoute((req) => db.products.find(req.params)));
+router.post("/", asyncRoute(async (req, res) => {
+  const payload = validateProduct(req.body);
+  const existing = await db.products.find(payload);
+  const product = existing || await db.products.add(payload);
+  res.status(existing ? 200 : 201);
+  return product;
+}));
+router.delete("/:id", asyncRoute((req) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id < 1) {
+    const error = new Error("id must be a positive integer");
+    error.status = 400;
+    throw error;
+  }
+  return db.products.remove(id);
+}));
 
-// create table Products:
-GET('/create', () => db.products.create());
-
-// drop the table:
-GET('/drop', () => db.products.drop());
-
-// remove all products:
-GET('/empty', () => db.products.empty());
-
-// add a new user product, if it doesn't exist yet, and return the object:
-POST('/add/:userId/:name', req => {
-  return db.task('add-product', t => {
-    return t.products.find(req.params)
-      .then(product => {
-        return product || t.products.add(req.params);
-      });
-  });
-});
-
-// find a product by user id + product name id:
-GET('/find/:userId/:name', req => db.products.find(req.params));
-
-// remove a product by id:
-GET('/remove/:id', req => db.products.remove(req.params.id));
-
-// get all products:
-GET('/all', () => db.products.all());
-
-// count all products:
-GET('/total', () => db.products.total());
-
-
-function GET(url, handler) {
-  router.get(url, async (req, res) => {
+function asyncRoute(handler) {
+  return async (req, res, next) => {
     try {
-      let data = await handler(req);
-      res.status(200).json(data);
-    } catch (err) {
-      console.log(err);
-      res.status(400).json({ err: err.message || err });
+      const result = await handler(req, res);
+      if (!res.headersSent) res.json(result);
+    } catch (error) {
+      next(error);
     }
-  });
-};
+  };
+}
 
-function POST(url, handler) {
-  router.post(url, async (req, res) => {
-    console.log('Request body: ', req.body);
-    try {
-      let data = await handler(req);
-      res.status(200).json(data);
-    } catch (err) {
-      console.log(err);
-      res.status(422).json({ err: err.message || err });
-    }
-  });
-};
+function validateProduct(body) {
+  const userId = Number(body.userId);
+  const name = typeof body.name === "string" ? body.name.trim() : "";
+
+  if (!Number.isInteger(userId) || userId < 1) {
+    const error = new Error("userId must be a positive integer");
+    error.status = 400;
+    throw error;
+  }
+  if (!name || name.length > 120) {
+    const error = new Error("name must be between 1 and 120 characters");
+    error.status = 400;
+    throw error;
+  }
+
+  return { userId, name };
+}
 
 module.exports = router;

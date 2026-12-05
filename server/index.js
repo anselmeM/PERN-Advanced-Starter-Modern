@@ -1,58 +1,32 @@
-/* eslint-disable */
+require("dotenv").config();
 
-const express = require('express');
-const RateLimit = require('express-rate-limit');
-const helmet = require('helmet');
-const cors = require('cors');
-const morgan = require('morgan');
-const app = express();
+const http = require("node:http");
+const app = require("./app");
+const db = require("./db");
 
-// Set env variables in dev env
-if (app.get('env') == 'development') require('dotenv').config();
+const port = Number.parseInt(process.env.PORT || "3000", 10);
+const server = http.createServer(app);
 
-// Import DB
-const db = require('./db');
-
-// config
-const PORT = process.env.PORT || 3000;
-app.enable('trust proxy');
-
-// rate limit config
-var apiLimiter = new RateLimit({
-  windowMs: 15*60*1000, // 15 minutes
-  max: 100, // limit each IP to 100 requests
-  delayMs: 0 // disabled until limit is met
+server.listen(port, () => {
+  console.log(`Server listening on http://localhost:${port}`);
 });
 
-// middleware
-app.use('/api/', apiLimiter); // activate limiter for api calls only
-app.use(morgan('tiny')); // server logger
-app.use(helmet({
-  contentSecurityPolicy: {
-    directives: {
-      ...helmet.contentSecurityPolicy.getDefaultDirectives(),
-      "img-src": ["'self'","data:","https://raw.githubusercontent.com/","https://snyk.io/"],
+async function shutdown(signal) {
+  console.log(`${signal} received; closing server`);
+  server.close(async (error) => {
+    if (error) {
+      console.error(error);
+      process.exitCode = 1;
     }
-  },
-})); // header security
-app.use(cors()); // cross origin resources
-app.use(express.urlencoded({ extended: false }));
-app.use(express.json({ limit: '300kb' }));
 
-// serve static/build files
-app.use(express.static('dist'));
+    try {
+      await db.$pool.end();
+    } catch (shutdownError) {
+      console.error(shutdownError);
+      process.exitCode = 1;
+    }
+  });
+}
 
-// api controllers/routers
-const users = require('./routes/users');
-const products = require('./routes/products');
-
-app.use('/api/users', users);
-app.use('/api/products', products);
-
-// test for client comm to server
-app.get('/api/hello', (req, res) => {
-  res.send({ message: "Hello there!" });
-});
-
-// port listener and happy-happy report
-app.listen(PORT, () => console.log('Server OK'));
+process.once("SIGINT", () => shutdown("SIGINT"));
+process.once("SIGTERM", () => shutdown("SIGTERM"));

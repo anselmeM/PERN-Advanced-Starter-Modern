@@ -5,9 +5,9 @@ import { connect } from "react-redux";
 import { addUser } from "store/actions/index";
 import axios from 'axios';
 // @material-ui/core components
-import { makeStyles } from "@material-ui/core/styles";
-import FormControlLabel from "@material-ui/core/FormControlLabel";
-import Switch from "@material-ui/core/Switch";
+import { makeStyles } from "@mui/styles";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import Switch from "@mui/material/Switch";
 
 // @material-ui/icons
 
@@ -53,7 +53,7 @@ function PostRoute(props) {
 
   function onSubmit() {
     setLoading(true);
-    axios.post('/api/users/add', data)
+    axios.post('/api/users', data)
       .then((response) => {
         props.addUser(response.data);
         setData(defultForm)

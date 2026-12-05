@@ -32,8 +32,7 @@ class UsersRepository {
 
   // Creates the table;
   async create() {
-    // const drop = await this.drop();
-    const create = await this.db.none(sql.create);
+    await this.db.none(sql.create);
     return this.init();
   }
 

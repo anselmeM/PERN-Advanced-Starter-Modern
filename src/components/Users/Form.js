@@ -31,7 +31,7 @@ class ConnectedForm extends Component {
   handleSubmit(event) {
     event.preventDefault();
     const data = this.state;
-    axios.post('/api/users/add', data)
+    axios.post('/api/users', data)
       .then((response) => {
         this.props.addUser(response.data);
       })

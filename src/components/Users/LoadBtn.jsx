@@ -28,7 +28,7 @@ class ConnectedLoadBtn extends Component {
   }
 
   handleClick() {
-    axios.get('/api/users/all')
+    axios.get('/api/users')
       .then((response) => {
         console.log(response);
         response.data.forEach((user) => {

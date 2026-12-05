@@ -44,6 +44,9 @@ typings/
 # Optional npm cache directory
 .npm
 
+# Production build
+dist/
+
 # Optional eslint cache
 .eslintcache
 
@@ -61,5 +64,3 @@ typings/
 
 # next.js build output
 .next
-
-package-lock.json
