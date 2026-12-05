@@ -1,7 +1,5 @@
-const promise = require('bluebird');
 const repos = require('./repos');
 const initOptions = {
-  promiseLib: promise,
   extend(obj) {
     obj.users = new repos.Users(obj, pgp);
     obj.products = new repos.Products(obj, pgp);
