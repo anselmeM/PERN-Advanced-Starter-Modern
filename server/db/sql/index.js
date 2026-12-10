@@ -51,7 +51,8 @@ module.exports = {
     empty: sql('users/empty.sql'),
     init: sql('users/init.sql'),
     drop: sql('users/drop.sql'),
-    add: sql('users/add.sql')
+    add: sql('users/add.sql'),
+    addAuth: sql('users/addAuth.sql')
   },
   products: {
     create: sql('products/create.sql'),
@@ -59,6 +60,10 @@ module.exports = {
     drop: sql('products/drop.sql'),
     find: sql('products/find.sql'),
     add: sql('products/add.sql')
+  },
+  subscriptions: {
+    create: sql('subscriptions/create.sql'),
+    upsert: sql('subscriptions/upsert.sql')
   }
 };
 

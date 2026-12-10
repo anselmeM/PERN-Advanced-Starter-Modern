@@ -3,6 +3,7 @@ const initOptions = {
   extend(obj) {
     obj.users = new repos.Users(obj, pgp);
     obj.products = new repos.Products(obj, pgp);
+    obj.subscriptions = new repos.Subscriptions(obj, pgp);
   }
 };
 

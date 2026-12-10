@@ -1,5 +1,6 @@
 /* eslint-disable */
 import React from "react";
+import { useNavigate } from "react-router-dom";
 // nodejs library that concatenates classes
 import classNames from "classnames";
 // @material-ui/core components
@@ -29,6 +30,7 @@ const useStyles = makeStyles(styles);
 
 export default function HomePage(props) {
   const classes = useStyles();
+  const navigate = useNavigate();
 
   const sectionScroll = (id) => {
     let top = document.getElementById(id).getBoundingClientRect().top;
@@ -59,6 +61,13 @@ export default function HomePage(props) {
               >
                 <Paint />
                 Find out more
+              </Button>
+              {" "}
+              <Button
+                color="primary"
+                onClick={() => navigate('/register')}
+              >
+                Create free account
               </Button>
             </GridItem>
           </GridContainer>

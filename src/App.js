@@ -8,6 +8,13 @@ import LoginPage from './views/LoginPage/LoginPage.js';
 import Components from './views/Components/Components.js';
 import LandingPage from './views/LandingPage/LandingPage.js';
 import ProfilePage from './views/ProfilePage/ProfilePage.js';
+import RegisterPage from './views/Auth/RegisterPage.jsx';
+import ForgotPasswordPage from './views/Auth/ForgotPasswordPage.jsx';
+import ResetPasswordPage from './views/Auth/ResetPasswordPage.jsx';
+import VerifyEmailPage from './views/Auth/VerifyEmailPage.jsx';
+import DashboardPage from './views/DashboardPage/DashboardPage.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
+import { AuthProvider } from './auth/AuthContext.jsx';
 
 import ScrollToTop from "components/ScrollTop/ScrollTop.js";
 import Header from "components/Header/Header.js";
@@ -27,6 +34,7 @@ const theme = createTheme();
 const App = ({ store }) => (
   <Provider store={store}>
     <ThemeProvider theme={theme}>
+      <AuthProvider>
       <Router>
         <ScrollToTop />
         <Header
@@ -42,12 +50,25 @@ const App = ({ store }) => (
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route
+            path="/dashboard"
+            element={(
+              <ProtectedRoute>
+                <DashboardPage />
+              </ProtectedRoute>
+            )}
+          />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route path="/reset-password" element={<ResetPasswordPage />} />
+          <Route path="/verify-email" element={<VerifyEmailPage />} />
           <Route path="/components" element={<Components />} />
           <Route path="/landing" element={<LandingPage />} />
           <Route path="/profile" element={<ProfilePage />} />
         </Routes>
         <Footer />
       </Router>
+      </AuthProvider>
     </ThemeProvider>
   </Provider>
 );

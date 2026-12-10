@@ -55,6 +55,74 @@ class UsersRepository {
   //   return this.db.none(sql.empty);
   // }
 
+  // Adds a registered SaaS user (name, email, password hash);
+  createWithCredentials(values) {
+    return this.db.one(sql.addAuth, {
+      name: values.name,
+      email: values.email,
+      passwordHash: values.passwordHash
+    });
+  }
+
+  // Tries to find a user from email (login, registration);
+  findByEmail(email) {
+    return this.db.oneOrNone('SELECT * FROM users WHERE email = $1', email);
+  }
+
+  // Tries to find a user holding a verification-token hash;
+  findByVerifyTokenHash(tokenHash) {
+    return this.db.oneOrNone(
+      'SELECT * FROM users WHERE verify_token_hash = $1',
+      tokenHash
+    );
+  }
+
+  // Tries to find a user holding a password-reset-token hash;
+  findByResetTokenHash(tokenHash) {
+    return this.db.oneOrNone(
+      'SELECT * FROM users WHERE reset_token_hash = $1',
+      tokenHash
+    );
+  }
+
+  setVerifyToken(id, tokenHash, expiresAt) {
+    return this.db.one(
+      `UPDATE users
+       SET verify_token_hash = $2, verify_token_expires_at = $3, updated_at = now()
+       WHERE id = $1 RETURNING *`,
+      [+id, tokenHash, expiresAt]
+    );
+  }
+
+  setResetToken(id, tokenHash, expiresAt) {
+    return this.db.one(
+      `UPDATE users
+       SET reset_token_hash = $2, reset_token_expires_at = $3, updated_at = now()
+       WHERE id = $1 RETURNING *`,
+      [+id, tokenHash, expiresAt]
+    );
+  }
+
+  markEmailVerified(id) {
+    return this.db.one(
+      `UPDATE users
+       SET email_verified_at = now(), verify_token_hash = NULL,
+           verify_token_expires_at = NULL, updated_at = now()
+       WHERE id = $1 RETURNING *`,
+      +id
+    );
+  }
+
+  updatePassword(id, passwordHash) {
+    return this.db.one(
+      `UPDATE users
+       SET password_hash = $2, reset_token_hash = NULL,
+           reset_token_expires_at = NULL, updated_at = now()
+       WHERE id = $1 RETURNING *`,
+      [+id, passwordHash]
+    );
+  }
+
   // Adds a new user, and returns the new object;
   add(values) {
     return this.db.one(sql.add, {

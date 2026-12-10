@@ -41,15 +41,18 @@ test("does not expose database setup over HTTP", async () => {
   assert.notEqual(response.status, 200);
 });
 
-test("rejects invalid user payloads before querying PostgreSQL", async () => {
+// The SaaS kit protects user routes: unauthenticated requests stop at
+// the auth middleware, before validation or any PostgreSQL query.
+// (Validation-before-database is covered in server/auth.test.js.)
+test("requires authentication before reaching user routes", async () => {
   const response = await fetch(`${baseUrl}/api/users`, {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ name: " " })
   });
 
-  assert.equal(response.status, 400);
+  assert.equal(response.status, 401);
   assert.deepEqual(await response.json(), {
-    error: "name must be between 1 and 120 characters"
+    error: "Authentication required"
   });
 });

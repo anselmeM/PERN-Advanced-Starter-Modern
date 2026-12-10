@@ -7,6 +7,8 @@ const morgan = require("morgan");
 
 const users = require("./routes/users");
 const products = require("./routes/products");
+const auth = require("./routes/auth");
+const billing = require("./routes/billing");
 
 const app = express();
 
@@ -18,18 +20,36 @@ app.use(helmet());
 app.use(cors({
   origin: process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(",") : false
 }));
-app.use(express.urlencoded({ extended: false }));
-app.use(express.json({ limit: "300kb" }));
 app.use("/api", rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 100,
   standardHeaders: "draft-7",
   legacyHeaders: false
 }));
+// Stricter limit on credential endpoints (register, login, resets).
+app.use("/api/auth", rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 30,
+  standardHeaders: "draft-7",
+  legacyHeaders: false
+}));
+
+// Stripe webhooks need the raw body for signature checks, so this route
+// is mounted BEFORE the JSON parser and handles only this one path.
+app.post(
+  "/api/billing/webhook",
+  express.raw({ type: "application/json", limit: "300kb" }),
+  billing.webhookHandler
+);
+
+app.use(express.urlencoded({ extended: false }));
+app.use(express.json({ limit: "300kb" }));
 
 app.get("/api/health", (_req, res) => {
   res.json({ status: "ok" });
 });
+app.use("/api/auth", auth);
+app.use("/api/billing", billing);
 app.use("/api/users", users);
 app.use("/api/products", products);
 

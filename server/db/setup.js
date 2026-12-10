@@ -6,6 +6,7 @@ async function setup() {
   await db.tx("setup-database", async (transaction) => {
     await transaction.users.create();
     await transaction.products.create();
+    await transaction.subscriptions.create();
   });
   console.log("Database schema is ready.");
 }

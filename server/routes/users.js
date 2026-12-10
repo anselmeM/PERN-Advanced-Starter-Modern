@@ -1,21 +1,43 @@
 const express = require("express");
 const db = require("../db");
+const { publicUser, requireAuth, requireRole } = require("../middleware/auth");
 
 const router = express.Router();
 
-router.get("/", asyncRoute(() => db.users.all()));
-router.get("/:id", asyncRoute((req) => {
-  const id = parsePositiveInteger(req.params.id);
-  return db.users.findById(id);
+// SaaS rule: every user route needs a signed-in account.
+router.use(requireAuth);
+
+function httpError(status, message) {
+  const error = new Error(message);
+  error.status = status;
+  return error;
+}
+
+// Listing and managing accounts is an admin job in the starter.
+router.get("/", requireRole("admin"), asyncRoute(async () => {
+  const users = await db.users.all();
+  return users.map(publicUser);
 }));
-router.post("/", asyncRoute(async (req, res) => {
+
+router.get("/:id", asyncRoute(async (req) => {
+  const id = parsePositiveInteger(req.params.id);
+  if (id !== req.user.id && req.user.role !== "admin") {
+    throw httpError(403, "Forbidden");
+  }
+  return publicUser(await db.users.findById(id));
+}));
+
+// Legacy demo create (name/message/tacos). Public registration lives at
+// POST /api/auth/register; this route now stays admin-only.
+router.post("/", requireRole("admin"), asyncRoute(async (req, res) => {
   const payload = validateUser(req.body);
   const existing = await db.users.findByName(payload.name);
   const user = existing || await db.users.add(payload);
   res.status(existing ? 200 : 201);
-  return user;
+  return publicUser(user);
 }));
-router.delete("/:id", asyncRoute((req) => {
+
+router.delete("/:id", requireRole("admin"), asyncRoute((req) => {
   const id = parsePositiveInteger(req.params.id);
   return db.users.remove(id);
 }));

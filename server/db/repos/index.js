@@ -4,8 +4,10 @@
 
 const Users = require('./users');
 const Products = require('./products');
+const Subscriptions = require('./subscriptions');
 
 module.exports = {
   Users: Users,
-  Products: Products
+  Products: Products,
+  Subscriptions: Subscriptions
 };

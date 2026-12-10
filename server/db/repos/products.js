@@ -67,6 +67,19 @@ class ProductsRepository {
     });
   }
 
+  // Tries to find a product by id (ownership checks);
+  findById(id) {
+    return this.db.oneOrNone('SELECT * FROM products WHERE id = $1', +id);
+  }
+
+  // Returns every product owned by one user;
+  findByUserId(userId) {
+    return this.db.any(
+      'SELECT * FROM products WHERE user_id = $1 ORDER BY id',
+      +userId
+    );
+  }
+
   // Returns all product records;
   all() {
     return this.db.any('SELECT * FROM products');

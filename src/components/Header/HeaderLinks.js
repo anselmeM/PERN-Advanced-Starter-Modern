@@ -3,7 +3,8 @@ import React from "react";
 import DeleteIcon from "@mui/icons-material/Delete";
 import IconButton from "@mui/material/IconButton";
 // react components for routing our app without refresh
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useAuth } from "auth/AuthContext";
 
 // @material-ui/core components
 import { makeStyles } from "@mui/styles";
@@ -33,6 +34,13 @@ const useStyles = makeStyles(styles);
 export default function HeaderLinks(props) {
   const classes = useStyles();
   let { pathname } = useLocation();
+  const navigate = useNavigate();
+  const { user, logout } = useAuth();
+
+  async function handleLogout() {
+    await logout();
+    navigate("/");
+  }
   return (
     <List className={classes.list}>
       {pathname !== "/" ?
@@ -61,17 +69,56 @@ export default function HeaderLinks(props) {
           </Button>
         </Link>
       </ListItem>
-      <ListItem className={classes.listItem}>
-        <Link to="/login" className={classes.nav}>
-          <Button
-            color="transparent"
-            className={classes.navLink}
-          >
-            <Fingerprint />
-            Login
-          </Button>
-        </Link>
-      </ListItem>
+      {user ? (
+        <>
+          <ListItem className={classes.listItem}>
+            <Link to="/dashboard" className={classes.nav}>
+              <Button
+                color="transparent"
+                className={classes.navLink}
+              >
+                <Face />
+                Dashboard
+              </Button>
+            </Link>
+          </ListItem>
+          <ListItem className={classes.listItem}>
+            <Button
+              color="transparent"
+              className={classes.navLink}
+              onClick={handleLogout}
+            >
+              <Fingerprint />
+              Logout
+            </Button>
+          </ListItem>
+        </>
+      ) : (
+        <>
+          <ListItem className={classes.listItem}>
+            <Link to="/login" className={classes.nav}>
+              <Button
+                color="transparent"
+                className={classes.navLink}
+              >
+                <Fingerprint />
+                Login
+              </Button>
+            </Link>
+          </ListItem>
+          <ListItem className={classes.listItem}>
+            <Link to="/register" className={classes.nav}>
+              <Button
+                color="transparent"
+                className={classes.navLink}
+              >
+                <Face />
+                Register
+              </Button>
+            </Link>
+          </ListItem>
+        </>
+      )}
       <ListItem className={classes.listItem}>
         <Link to="/profile" className={classes.nav}>
           <Button
