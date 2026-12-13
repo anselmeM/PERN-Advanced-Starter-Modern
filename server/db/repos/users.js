@@ -117,7 +117,8 @@ class UsersRepository {
     return this.db.one(
       `UPDATE users
        SET password_hash = $2, reset_token_hash = NULL,
-           reset_token_expires_at = NULL, updated_at = now()
+           reset_token_expires_at = NULL, password_changed_at = now(),
+           updated_at = now()
        WHERE id = $1 RETURNING *`,
       [+id, passwordHash]
     );

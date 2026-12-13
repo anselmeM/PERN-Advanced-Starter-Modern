@@ -1,4 +1,5 @@
 const path = require("path");
+const webpack = require("webpack");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 const outputDirectory = "dist";
 
@@ -7,6 +8,7 @@ module.exports = {
   output: {
     path: path.join(__dirname, outputDirectory),
     filename: "bundle.js",
+    chunkFilename: "[id].chunk.js",
     clean: true
   },
   module: {
@@ -74,6 +76,12 @@ module.exports = {
     new HtmlWebpackPlugin({
       template: "./public/index.html",
       favicon: "./public/favicon.ico"
+    }),
+    // The app never sets a non-English moment locale; skip ~130 locale
+    // files that moment's context require would otherwise bundle.
+    new webpack.IgnorePlugin({
+      resourceRegExp: /^\.\/locale$/,
+      contextRegExp: /moment$/
     })
   ]
 };

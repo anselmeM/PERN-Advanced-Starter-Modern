@@ -16,13 +16,17 @@ function base64url(input) {
 }
 
 function signAuthToken(user, { ttlSeconds = DEFAULT_TTL_SECONDS } = {}) {
-  const now = Math.floor(Date.now() / 1000);
+  const nowMs = Date.now();
+  const now = Math.floor(nowMs / 1000);
   const header = base64url(JSON.stringify({ alg: "HS256", typ: "JWT" }));
   const payload = base64url(JSON.stringify({
     sub: user.id,
     email: user.email || null,
     role: user.role || "user",
     iat: now,
+    // Millisecond issue time lets requireAuth revoke sessions neatly
+    // after a password change, even within the same second.
+    iatMs: nowMs,
     exp: now + ttlSeconds
   }));
   const signature = crypto

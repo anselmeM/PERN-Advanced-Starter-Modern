@@ -13,6 +13,7 @@ const app = require("./app");
 const { hashPassword, verifyPassword } = require("./services/passwords");
 const { signAuthToken, verifyAuthToken } = require("./services/tokens");
 const billing = require("./routes/billing");
+const { isSessionRevoked } = require("./middleware/auth");
 
 let server;
 let baseUrl;
@@ -54,6 +55,7 @@ test("passwords hash and verify, and reject wrong or malformed values", async ()
 test("auth tokens verify, and tampered or expired tokens do not", () => {
   const token = signAuthToken({ id: 7, email: "a@b.com", role: "user" });
   assert.equal(verifyAuthToken(token).sub, 7);
+  assert.equal(typeof verifyAuthToken(token).iatMs, "number");
 
   const [header, , signature] = token.split(".");
   const forgedPayload = Buffer.from(
@@ -65,6 +67,17 @@ test("auth tokens verify, and tampered or expired tokens do not", () => {
 
   const expired = signAuthToken({ id: 7 }, { ttlSeconds: -10 });
   assert.equal(verifyAuthToken(expired), null);
+});
+
+test("sessions issued before a password change are revoked", () => {
+  const changedAt = new Date("2026-01-01T00:00:00.500Z");
+  const row = { password_changed_at: changedAt };
+  assert.equal(isSessionRevoked({ iatMs: changedAt.getTime() - 1 }, row), true);
+  assert.equal(isSessionRevoked({ iatMs: changedAt.getTime() + 1 }, row), false);
+  // Legacy tokens without iatMs fall back to iat in seconds.
+  assert.equal(isSessionRevoked({ iat: 1767225599 }, row), true);
+  assert.equal(isSessionRevoked({ iatMs: 1 }, { password_changed_at: null }), false);
+  assert.equal(isSessionRevoked({ iatMs: 1 }, null), false);
 });
 
 // --- Unit: Stripe webhook signatures ---

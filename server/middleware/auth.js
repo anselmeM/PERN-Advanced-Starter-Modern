@@ -57,6 +57,18 @@ function unauthorized(res, message = "Authentication required") {
   return res.status(401).json({ error: error.message });
 }
 
+// True when the session was issued before the user's last password
+// change. Legacy tokens without iatMs fall back to iat in seconds.
+function isSessionRevoked(payload, userRow) {
+  if (!payload || !userRow || !userRow.password_changed_at) return false;
+  const changedMs = new Date(userRow.password_changed_at).getTime();
+  if (!Number.isFinite(changedMs)) return false;
+  const issuedMs = typeof payload.iatMs === "number"
+    ? payload.iatMs
+    : payload.iat * 1000;
+  return Number.isFinite(issuedMs) && issuedMs < changedMs;
+}
+
 // Verifies the cookie signature first (no database hit for tampered
 // cookies), then loads the fresh user row so role changes apply next request.
 async function requireAuth(req, res, next) {
@@ -67,6 +79,7 @@ async function requireAuth(req, res, next) {
 
     const user = await db.users.findById(payload.sub);
     if (!user) return unauthorized(res, "Session user no longer exists");
+    if (isSessionRevoked(payload, user)) return unauthorized(res);
 
     req.user = publicUser(user);
     req.userRow = user;
@@ -92,6 +105,7 @@ module.exports = {
   parseCookies,
   setAuthCookie,
   clearAuthCookie,
+  isSessionRevoked,
   requireAuth,
   requireRole
 };

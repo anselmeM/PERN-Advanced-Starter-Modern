@@ -106,7 +106,7 @@ export default function DashboardPage() {
         </Alert>
       ) : null}
 
-      <Paper elevation={2} sx={{ p: 3, mt: 3 }}>
+      <Paper elevation={2} sx={{ p: 3, mt: 3, scrollMarginTop: 96 }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap" }}>
           <Typography variant="h6">Plan: {plan}</Typography>
           <Chip label={status} size="small" />
@@ -119,12 +119,12 @@ export default function DashboardPage() {
         <Typography color="text.secondary" sx={{ my: 1 }}>
           Single-tenant billing: one subscription per account, upgraded by Stripe webhooks.
         </Typography>
-        <Button variant="contained" onClick={handleUpgrade} disabled={busy || plan === "pro"}>
+        <Button variant="contained" onClick={handleUpgrade} disabled={busy || plan === "pro"} sx={{ scrollMarginTop: 96 }}>
           {plan === "pro" ? "Pro enabled" : "Upgrade to Pro"}
         </Button>
       </Paper>
 
-      <Paper elevation={2} sx={{ p: 3, mt: 3 }}>
+      <Paper elevation={2} sx={{ p: 3, mt: 3, scrollMarginTop: 96 }}>
         <Typography variant="h6" gutterBottom>Your products</Typography>
         <Box component="form" onSubmit={handleAddProduct} sx={{ display: "flex", gap: 1, mb: 2 }}>
           <TextField
@@ -148,7 +148,7 @@ export default function DashboardPage() {
               <ListItem
                 key={product.id}
                 secondaryAction={(
-                  <Button color="error" size="small" onClick={() => handleDelete(product.id)}>
+                  <Button color="error" size="small" onClick={() => handleDelete(product.id)} sx={{ scrollMarginTop: 96 }}>
                     Delete
                   </Button>
                 )}
@@ -161,7 +161,7 @@ export default function DashboardPage() {
       </Paper>
 
       <Box sx={{ mt: 3 }}>
-        <Button color="inherit" onClick={handleLogout}>Log out</Button>
+        <Button color="inherit" onClick={handleLogout} sx={{ scrollMarginTop: 96 }}>Log out</Button>
       </Box>
     </Container>
   );

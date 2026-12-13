@@ -17,8 +17,10 @@ const headerLinksStyle = theme => ({
     float: "left",
     color: "inherit",
     position: "relative",
-    display: "block",
-    width: "auto",
+    // MUI v9 ListItem emotion styles (display:flex, width:100%) would
+    // otherwise win over these JSS rules and stack the nav full-width.
+    display: "block !important",
+    width: "auto !important",
     margin: "0",
     padding: "0",
     [theme.breakpoints.down("sm")]: {

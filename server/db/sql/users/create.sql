@@ -21,6 +21,7 @@ CREATE TABLE IF NOT EXISTS ${schema~}.users
     verify_token_expires_at timestamptz NULL,
     reset_token_hash text NULL,
     reset_token_expires_at timestamptz NULL,
+    password_changed_at timestamptz NULL,
     created_at timestamptz NOT NULL DEFAULT now(),
     updated_at timestamptz NOT NULL DEFAULT now()
 );
@@ -33,6 +34,7 @@ ALTER TABLE ${schema~}.users ADD COLUMN IF NOT EXISTS verify_token_hash text;
 ALTER TABLE ${schema~}.users ADD COLUMN IF NOT EXISTS verify_token_expires_at timestamptz;
 ALTER TABLE ${schema~}.users ADD COLUMN IF NOT EXISTS reset_token_hash text;
 ALTER TABLE ${schema~}.users ADD COLUMN IF NOT EXISTS reset_token_expires_at timestamptz;
+ALTER TABLE ${schema~}.users ADD COLUMN IF NOT EXISTS password_changed_at timestamptz;
 ALTER TABLE ${schema~}.users ADD COLUMN IF NOT EXISTS created_at timestamptz NOT NULL DEFAULT now();
 ALTER TABLE ${schema~}.users ADD COLUMN IF NOT EXISTS updated_at timestamptz NOT NULL DEFAULT now();
 

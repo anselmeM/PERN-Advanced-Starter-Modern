@@ -40,8 +40,11 @@ npm start          # Serve the API and built client
 npm run db:setup   # Create tables and load initial demo users
 npm run lint       # Lint the source
 npm test           # Run server smoke and validation tests
+npm run test:db    # Database-backed integration tests (needs TEST_DATABASE_URL, see below)
 npm run check      # Lint, test, and build
 ```
+
+For `test:db`, set `TEST_DATABASE_URL` to a PostgreSQL URL whose database name contains `test` (for example `postgres://postgres@localhost:5432/pern_starter_test`, adding your local password after the user if needed). The tests create that database if it is missing and clean up their own rows. Without the variable they skip. CI sets it automatically.
 
 ## SaaS kit
 
@@ -49,12 +52,12 @@ The starter now ships a minimal single-tenant SaaS layer so you can build a prod
 
 What you get out of the box:
 
-- **Accounts**: register, log in, log out, email verification, and password reset. Passwords are hashed with scrypt (Node built-in, no new dependency). Sessions are HMAC-signed, httpOnly cookies (`SameSite=Lax`, `Secure` in production). No token reaches JavaScript.
+- **Accounts**: register, log in, log out, email verification, and password reset. Passwords are hashed with scrypt (Node built-in, no new dependency). Sessions are HMAC-signed, httpOnly cookies (`SameSite=Lax`, `Secure` in production). No token reaches JavaScript. Password reset revokes every session issued before the change.
 - **Roles**: every user is `user` or `admin`. List/manage user accounts is admin-only. Promote yourself in SQL: `UPDATE users SET role = 'admin' WHERE email = 'you@example.com';`
 - **Ownership**: products belong to their owner. Signed-in users only see and change their own products; admins see all.
 - **Dashboard**: `/dashboard` (protected route) shows account, plan, and an owned-products CRUD demo.
 - **Billing-ready**: one `subscriptions` row per user, created `free` at registration. `POST /api/billing/checkout` creates a Stripe Checkout Session over the Stripe REST API. `POST /api/billing/webhook` verifies the Stripe signature and upgrades or cancels the plan. Without Stripe keys both return `501` instead of pretending to work.
-- **Email stub**: verification and reset emails print to the server log in development, so flows work with Docker Postgres only. Swap `sendEmail` in `server/services/mailer.js` for a real provider later; routes do not change.
+- **Email**: verification and reset emails print to the server log in development, so flows work with Docker Postgres only. Set `MAIL_HOST` (plus `MAIL_PORT`, `MAIL_SECURE`, `MAIL_USER`, `MAIL_PASS`, and `MAIL_FROM`) to send real mail over SMTP via nodemailer from `server/services/mailer.js`; routes do not change either way.
 
 Suggested first steps for your app: rebuild the dashboard around your domain, add your tables next to `users` and `products` in `server/db/`, and replace the marketing pages.
 
@@ -118,7 +121,7 @@ The Express process serves `dist/` with Helmet headers, request size limits, API
 
 ## Maintenance
 
-Dependabot opens weekly npm and GitHub Actions updates. CI runs lint, tests, the production build, and a dependency audit on Node.js 22 and 24.
+Dependabot opens weekly npm and GitHub Actions updates. CI runs lint, tests, the production build, and a dependency audit on Node.js 22 and 24, with a Postgres service for the database-backed integration tests. The `css-what` and `nth-check` pins in `package.json` `overrides` patch audit findings in the abandoned `pretty-error` chain under `html-webpack-plugin`; remove them once upstream ships fixed releases and `npm audit` stays clean.
 
 ## License and attribution
 
