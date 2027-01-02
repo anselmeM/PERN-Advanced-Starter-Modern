@@ -1,3 +1,4 @@
+@use "sass:color";
 // Variables
 //
 // Variables should follow the `$component-state-property-size` formula for
@@ -170,7 +171,7 @@ $body-color: $gray-900 !default;
 
 $link-color: theme-color("primary") !default;
 $link-decoration: none !default;
-$link-hover-color: darken($link-color, 15%) !default;
+$link-hover-color: color.adjust($link-color, $lightness: -15%) !default;
 $link-hover-decoration: underline !default;
 
 // Paragraphs
@@ -296,14 +297,14 @@ $text-muted: $gray-600 !default;
 $blockquote-small-color: $gray-600 !default;
 $blockquote-font-size: ($font-size-base * 1.25) !default;
 
-$hr-border-color: rgba($black, 0.1) !default;
+$hr-border-color: color.change($black, $alpha: 0.1) !default;
 $hr-border-width: $border-width !default;
 
 $mark-padding: 0.2em !default;
 
 $dt-font-weight: $font-weight-bold !default;
 
-$kbd-box-shadow: inset 0 -0.1rem 0 rgba($black, 0.25) !default;
+$kbd-box-shadow: inset 0 -0.1rem 0 color.change($black, $alpha: 0.25) !default;
 $nested-kbd-font-weight: $font-weight-bold !default;
 
 $list-inline-padding: 0.5rem !default;
@@ -320,8 +321,8 @@ $table-cell-padding: 0.75rem !default;
 $table-cell-padding-sm: 0.3rem !default;
 
 $table-bg: transparent !default;
-$table-accent-bg: rgba($black, 0.05) !default;
-$table-hover-bg: rgba($black, 0.075) !default;
+$table-accent-bg: color.change($black, $alpha: 0.05) !default;
+$table-hover-bg: color.change($black, $alpha: 0.075) !default;
 $table-active-bg: $table-hover-bg !default;
 
 $table-border-width: $border-width !default;
@@ -331,9 +332,9 @@ $table-head-bg: $gray-200 !default;
 $table-head-color: $gray-700 !default;
 
 $table-dark-bg: $gray-900 !default;
-$table-dark-accent-bg: rgba($white, 0.05) !default;
-$table-dark-hover-bg: rgba($white, 0.075) !default;
-$table-dark-border-color: lighten($gray-900, 7.5%) !default;
+$table-dark-accent-bg: color.change($white, $alpha: 0.05) !default;
+$table-dark-hover-bg: color.change($white, $alpha: 0.075) !default;
+$table-dark-border-color: color.adjust($gray-900, $lightness: 7.5%) !default;
 $table-dark-color: $body-bg !default;
 
 // Buttons + Forms
@@ -345,7 +346,7 @@ $input-btn-padding-x: 0.75rem !default;
 $input-btn-line-height: $line-height-base !default;
 
 $input-btn-focus-width: 0.2rem !default;
-$input-btn-focus-color: rgba($component-active-bg, 0.25) !default;
+$input-btn-focus-color: color.change($component-active-bg, $alpha: 0.25) !default;
 $input-btn-focus-box-shadow: 0 0 0 $input-btn-focus-width $input-btn-focus-color !default;
 
 $input-btn-padding-y-sm: 0.25rem !default;
@@ -377,11 +378,11 @@ $btn-line-height-lg: $input-btn-line-height-lg !default;
 $btn-border-width: $input-btn-border-width !default;
 
 $btn-font-weight: $font-weight-normal !default;
-$btn-box-shadow: inset 0 1px 0 rgba($white, 0.15), 0 1px 1px rgba($black, 0.075) !default;
+$btn-box-shadow: inset 0 1px 0 color.change($white, $alpha: 0.15), 0 1px 1px color.change($black, $alpha: 0.075) !default;
 $btn-focus-width: $input-btn-focus-width !default;
 $btn-focus-box-shadow: $input-btn-focus-box-shadow !default;
 $btn-disabled-opacity: 0.65 !default;
-$btn-active-box-shadow: inset 0 3px 5px rgba($black, 0.125) !default;
+$btn-active-box-shadow: inset 0 3px 5px color.change($black, $alpha: 0.125) !default;
 
 $btn-link-disabled-color: $gray-600 !default;
 
@@ -415,14 +416,14 @@ $input-disabled-bg: $gray-200 !default;
 $input-color: $gray-700 !default;
 $input-border-color: $gray-400 !default;
 $input-border-width: $input-btn-border-width !default;
-$input-box-shadow: inset 0 1px 1px rgba($black, 0.075) !default;
+$input-box-shadow: inset 0 1px 1px color.change($black, $alpha: 0.075) !default;
 
 $input-border-radius: $border-radius !default;
 $input-border-radius-lg: $border-radius-lg !default;
 $input-border-radius-sm: $border-radius-sm !default;
 
 $input-focus-bg: $input-bg !default;
-$input-focus-border-color: lighten($component-active-bg, 25%) !default;
+$input-focus-border-color: color.adjust($component-active-bg, $lightness: 25%) !default;
 $input-focus-color: $input-color !default;
 $input-focus-width: $input-btn-focus-width !default;
 $input-focus-box-shadow: $input-btn-focus-box-shadow !default;
@@ -470,16 +471,16 @@ $custom-control-spacer-x: 1rem !default;
 $custom-control-indicator-size: 1rem !default;
 $custom-control-indicator-bg: $gray-300 !default;
 $custom-control-indicator-bg-size: 50% 50% !default;
-$custom-control-indicator-box-shadow: inset 0 0.25rem 0.25rem rgba($black, 0.1) !default;
+$custom-control-indicator-box-shadow: inset 0 0.25rem 0.25rem color.change($black, $alpha: 0.1) !default;
 
 $custom-control-indicator-disabled-bg: $gray-200 !default;
 $custom-control-label-disabled-color: $gray-600 !default;
 
 $custom-control-indicator-checked-color: $component-active-color !default;
 $custom-control-indicator-checked-bg: $component-active-bg !default;
-$custom-control-indicator-checked-disabled-bg: rgba(
+$custom-control-indicator-checked-disabled-bg: color.change(
   theme-color("primary"),
-  0.5
+  $alpha: 0.5
 ) !default;
 $custom-control-indicator-checked-box-shadow: none !default;
 
@@ -487,10 +488,7 @@ $custom-control-indicator-focus-box-shadow: 0 0 0 1px $body-bg,
   $input-btn-focus-box-shadow !default;
 
 $custom-control-indicator-active-color: $component-active-color !default;
-$custom-control-indicator-active-bg: lighten(
-  $component-active-bg,
-  35%
-) !default;
+$custom-control-indicator-active-bg: color.adjust($component-active-bg, $lightness: 35%) !default;
 $custom-control-indicator-active-box-shadow: none !default;
 
 $custom-checkbox-indicator-border-radius: $border-radius !default;
@@ -537,8 +535,8 @@ $custom-select-border-color: $input-border-color !default;
 $custom-select-border-radius: $border-radius !default;
 
 $custom-select-focus-border-color: $input-focus-border-color !default;
-$custom-select-focus-box-shadow: inset 0 1px 2px rgba($black, 0.075),
-  0 0 5px rgba($custom-select-focus-border-color, 0.5) !default;
+$custom-select-focus-box-shadow: inset 0 1px 2px color.change($black, $alpha: 0.075),
+  0 0 5px color.change($custom-select-focus-border-color, $alpha: 0.5) !default;
 
 $custom-select-font-size-sm: 75% !default;
 $custom-select-height-sm: $input-height-sm !default;
@@ -579,14 +577,14 @@ $dropdown-min-width: 10rem !default;
 $dropdown-padding-y: 0.5rem !default;
 $dropdown-spacer: 0.125rem !default;
 $dropdown-bg: $white !default;
-$dropdown-border-color: rgba($black, 0.15) !default;
+$dropdown-border-color: color.change($black, $alpha: 0.15) !default;
 $dropdown-border-radius: $border-radius !default;
 $dropdown-border-width: $border-width !default;
 $dropdown-divider-bg: $gray-200 !default;
-$dropdown-box-shadow: 0 0.5rem 1rem rgba($black, 0.175) !default;
+$dropdown-box-shadow: 0 0.5rem 1rem color.change($black, $alpha: 0.175) !default;
 
 $dropdown-link-color: $gray-900 !default;
-$dropdown-link-hover-color: darken($gray-900, 5%) !default;
+$dropdown-link-hover-color: color.adjust($gray-900, $lightness: -5%) !default;
 $dropdown-link-hover-bg: $gray-100 !default;
 
 $dropdown-link-active-color: $component-active-color !default;
@@ -650,27 +648,27 @@ $navbar-toggler-padding-x: 0.75rem !default;
 $navbar-toggler-font-size: $font-size-lg !default;
 $navbar-toggler-border-radius: $btn-border-radius !default;
 
-$navbar-dark-color: rgba($white, 0.5) !default;
-$navbar-dark-hover-color: rgba($white, 0.75) !default;
+$navbar-dark-color: color.change($white, $alpha: 0.5) !default;
+$navbar-dark-hover-color: color.change($white, $alpha: 0.75) !default;
 $navbar-dark-active-color: $white !default;
-$navbar-dark-disabled-color: rgba($white, 0.25) !default;
+$navbar-dark-disabled-color: color.change($white, $alpha: 0.25) !default;
 $navbar-dark-toggler-icon-bg: str-replace(
   url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='#{$navbar-dark-color}' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E"),
   "#",
   "%23"
 ) !default;
-$navbar-dark-toggler-border-color: rgba($white, 0.1) !default;
+$navbar-dark-toggler-border-color: color.change($white, $alpha: 0.1) !default;
 
-$navbar-light-color: rgba($black, 0.5) !default;
-$navbar-light-hover-color: rgba($black, 0.7) !default;
-$navbar-light-active-color: rgba($black, 0.9) !default;
-$navbar-light-disabled-color: rgba($black, 0.3) !default;
+$navbar-light-color: color.change($black, $alpha: 0.5) !default;
+$navbar-light-hover-color: color.change($black, $alpha: 0.7) !default;
+$navbar-light-active-color: color.change($black, $alpha: 0.9) !default;
+$navbar-light-disabled-color: color.change($black, $alpha: 0.3) !default;
 $navbar-light-toggler-icon-bg: str-replace(
   url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='#{$navbar-light-color}' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E"),
   "#",
   "%23"
 ) !default;
-$navbar-light-toggler-border-color: rgba($black, 0.1) !default;
+$navbar-light-toggler-border-color: color.change($black, $alpha: 0.1) !default;
 
 // Pagination
 
@@ -712,11 +710,11 @@ $card-spacer-y: 0.75rem !default;
 $card-spacer-x: 1.25rem !default;
 $card-border-width: $border-width !default;
 $card-border-radius: $border-radius !default;
-$card-border-color: rgba($black, 0.125) !default;
+$card-border-color: color.change($black, $alpha: 0.125) !default;
 $card-inner-border-radius: calc(
   #{$card-border-radius} - #{$card-border-width}
 ) !default;
-$card-cap-bg: rgba($black, 0.03) !default;
+$card-cap-bg: color.change($black, $alpha: 0.03) !default;
 $card-bg: $white !default;
 
 $card-img-overlay-padding: 1.25rem !default;
@@ -750,11 +748,11 @@ $popover-font-size: $font-size-sm !default;
 $popover-bg: $white !default;
 $popover-max-width: 276px !default;
 $popover-border-width: $border-width !default;
-$popover-border-color: rgba($black, 0.2) !default;
+$popover-border-color: color.change($black, $alpha: 0.2) !default;
 $popover-border-radius: $border-radius-lg !default;
-$popover-box-shadow: 0 0.25rem 0.5rem rgba($black, 0.2) !default;
+$popover-box-shadow: 0 0.25rem 0.5rem color.change($black, $alpha: 0.2) !default;
 
-$popover-header-bg: darken($popover-bg, 3%) !default;
+$popover-header-bg: color.adjust($popover-bg, $lightness: -3%) !default;
 $popover-header-color: $headings-color !default;
 $popover-header-padding-y: 0.5rem !default;
 $popover-header-padding-x: 0.75rem !default;
@@ -767,7 +765,7 @@ $popover-arrow-width: 1rem !default;
 $popover-arrow-height: 0.5rem !default;
 $popover-arrow-color: $popover-bg !default;
 
-$popover-arrow-outer-color: fade-in($popover-border-color, 0.05) !default;
+$popover-arrow-outer-color: color.adjust($popover-border-color, $alpha: 0.05) !default;
 
 // Badges
 
@@ -793,10 +791,10 @@ $modal-dialog-margin-y-sm-up: 1.75rem !default;
 $modal-title-line-height: $line-height-base !default;
 
 $modal-content-bg: $white !default;
-$modal-content-border-color: rgba($black, 0.2) !default;
+$modal-content-border-color: color.change($black, $alpha: 0.2) !default;
 $modal-content-border-width: $border-width !default;
-$modal-content-box-shadow-xs: 0 0.25rem 0.5rem rgba($black, 0.5) !default;
-$modal-content-box-shadow-sm-up: 0 0.5rem 1rem rgba($black, 0.5) !default;
+$modal-content-box-shadow-xs: 0 0.25rem 0.5rem color.change($black, $alpha: 0.5) !default;
+$modal-content-box-shadow-sm-up: 0 0.5rem 1rem color.change($black, $alpha: 0.5) !default;
 
 $modal-backdrop-bg: $black !default;
 $modal-backdrop-opacity: 0.5 !default;
@@ -833,7 +831,7 @@ $progress-height: 1rem !default;
 $progress-font-size: ($font-size-base * 0.75) !default;
 $progress-bg: $gray-200 !default;
 $progress-border-radius: $border-radius !default;
-$progress-box-shadow: inset 0 0.1rem 0.1rem rgba($black, 0.1) !default;
+$progress-box-shadow: inset 0 0.1rem 0.1rem color.change($black, $alpha: 0.1) !default;
 $progress-bar-color: $white !default;
 $progress-bar-bg: theme-color("primary") !default;
 $progress-bar-animation-timing: 1s linear infinite !default;
@@ -842,7 +840,7 @@ $progress-bar-transition: width 0.6s ease !default;
 // List group
 
 $list-group-bg: $white !default;
-$list-group-border-color: rgba($black, 0.125) !default;
+$list-group-border-color: color.change($black, $alpha: 0.125) !default;
 $list-group-border-width: $border-width !default;
 $list-group-border-radius: $border-radius !default;
 
@@ -870,7 +868,7 @@ $thumbnail-bg: $body-bg !default;
 $thumbnail-border-width: $border-width !default;
 $thumbnail-border-color: $gray-300 !default;
 $thumbnail-border-radius: $border-radius !default;
-$thumbnail-box-shadow: 0 1px 2px rgba($black, 0.075) !default;
+$thumbnail-box-shadow: 0 1px 2px color.change($black, $alpha: 0.075) !default;
 
 // Figures
 

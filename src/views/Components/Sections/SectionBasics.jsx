@@ -14,13 +14,13 @@ import People from "@mui/icons-material/People";
 import Check from "@mui/icons-material/Check";
 import FiberManualRecord from "@mui/icons-material/FiberManualRecord";
 // core components
-import GridContainer from "components/Grid/GridContainer.js";
-import GridItem from "components/Grid/GridItem.js";
-import Button from "components/CustomButtons/Button.js";
-import CustomInput from "components/CustomInput/CustomInput.js";
-import CustomLinearProgress from "components/CustomLinearProgress/CustomLinearProgress.js";
-import Paginations from "components/Pagination/Pagination.js";
-import Badge from "components/Badge/Badge.js";
+import GridContainer from "components/Grid/GridContainer.jsx";
+import GridItem from "components/Grid/GridItem.jsx";
+import Button from "components/CustomButtons/Button.jsx";
+import CustomInput from "components/CustomInput/CustomInput.jsx";
+import CustomLinearProgress from "components/CustomLinearProgress/CustomLinearProgress.jsx";
+import Paginations from "components/Pagination/Pagination.jsx";
+import Badge from "components/Badge/Badge.jsx";
 
 import styles from "assets/jss/material-kit-react/views/componentsSections/basicsStyle.js";
 

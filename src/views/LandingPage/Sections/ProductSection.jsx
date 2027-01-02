@@ -7,9 +7,9 @@ import Chat from "@mui/icons-material/Chat";
 import VerifiedUser from "@mui/icons-material/VerifiedUser";
 import Fingerprint from "@mui/icons-material/Fingerprint";
 // core components
-import GridContainer from "components/Grid/GridContainer.js";
-import GridItem from "components/Grid/GridItem.js";
-import InfoArea from "components/InfoArea/InfoArea.js";
+import GridContainer from "components/Grid/GridContainer.jsx";
+import GridItem from "components/Grid/GridItem.jsx";
+import InfoArea from "components/InfoArea/InfoArea.jsx";
 
 import styles from "assets/jss/material-kit-react/views/landingPageSections/productStyle.js";
 

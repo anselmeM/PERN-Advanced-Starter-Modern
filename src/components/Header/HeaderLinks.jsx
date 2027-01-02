@@ -23,8 +23,8 @@ import {
 } from "@mui/icons-material";
 
 // core components
-import CustomDropdown from "components/CustomDropdown/CustomDropdown.js";
-import Button from "components/CustomButtons/Button.js";
+import CustomDropdown from "components/CustomDropdown/CustomDropdown.jsx";
+import Button from "components/CustomButtons/Button.jsx";
 import { successColor } from "assets/jss/material-kit-react.js";
 
 import styles from "assets/jss/material-kit-react/components/headerLinksStyle.js";

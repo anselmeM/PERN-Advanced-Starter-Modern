@@ -8,9 +8,9 @@ import Schedule from "@mui/icons-material/Schedule";
 import List from "@mui/icons-material/List";
 
 // core components
-import GridContainer from "components/Grid/GridContainer.js";
-import GridItem from "components/Grid/GridItem.js";
-import NavPills from "components/NavPills/NavPills.js";
+import GridContainer from "components/Grid/GridContainer.jsx";
+import GridItem from "components/Grid/GridItem.jsx";
+import NavPills from "components/NavPills/NavPills.jsx";
 
 import styles from "assets/jss/material-kit-react/views/componentsSections/pillsStyle.js";
 

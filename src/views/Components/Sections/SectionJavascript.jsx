@@ -17,9 +17,9 @@ import Popover from "@mui/material/Popover";
 import LibraryBooks from "@mui/icons-material/LibraryBooks";
 import Close from "@mui/icons-material/Close";
 // core components
-import GridContainer from "components/Grid/GridContainer.js";
-import GridItem from "components/Grid/GridItem.js";
-import Button from "components/CustomButtons/Button.js";
+import GridContainer from "components/Grid/GridContainer.jsx";
+import GridItem from "components/Grid/GridItem.jsx";
+import Button from "components/CustomButtons/Button.jsx";
 
 import styles from "assets/jss/material-kit-react/views/componentsSections/javascriptStyles.js";
 

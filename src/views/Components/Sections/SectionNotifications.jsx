@@ -5,8 +5,8 @@ import { makeStyles } from "@mui/styles";
 import Check from "@mui/icons-material/Check";
 import Warning from "@mui/icons-material/Warning";
 // core components
-import SnackbarContent from "components/Snackbar/SnackbarContent.js";
-import Clearfix from "components/Clearfix/Clearfix.js";
+import SnackbarContent from "components/Snackbar/SnackbarContent.jsx";
+import Clearfix from "components/Clearfix/Clearfix.jsx";
 
 import styles from "assets/jss/material-kit-react/views/componentsSections/notificationsStyles.js";
 

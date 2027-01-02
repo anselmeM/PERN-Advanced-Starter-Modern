@@ -9,9 +9,9 @@ import Express from "assets/img/tech/expressFull.svg";
 import Node from "assets/img/tech/nodejs-simple.svg";
 import ReactIcon from "assets/img/tech/react.svg";
 // core components
-import GridContainer from "components/Grid/GridContainer.js";
-import GridItem from "components/Grid/GridItem.js";
-import InfoArea from "components/InfoArea/InfoArea.js";
+import GridContainer from "components/Grid/GridContainer.jsx";
+import GridItem from "components/Grid/GridItem.jsx";
+import InfoArea from "components/InfoArea/InfoArea.jsx";
 
 import "./intro.css"
 

@@ -6,7 +6,7 @@ import axios from 'axios';
 import { connect } from "react-redux";
 import { addUser } from "store/actions/index";
 
-import Button from "components/CustomButtons/Button.js";
+import Button from "components/CustomButtons/Button.jsx";
 
 const mapDispatchToProps = (dispatch) => {
   return {

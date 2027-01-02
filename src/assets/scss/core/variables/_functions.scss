@@ -1,3 +1,4 @@
+@use "sass:color";
 // Bootstrap functions
 //
 // Utility mixins and functions for evalutating source code across our variables, maps, and mixins.
@@ -87,5 +88,5 @@
   $color-base: if(sass($level > 0): #000; else: #fff);
   $level: abs($level);
 
-  @return mix($color-base, $color, $level * $theme-color-interval);
+  @return color.mix($color-base, $color, $level * $theme-color-interval);
 }

@@ -4,8 +4,8 @@ import { Provider } from 'react-redux';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 import { ThemeProvider as LegacyThemeProvider } from '@mui/styles';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
-import HomePage from './views/HomePage/HomePage.js';
-import LoginPage from './views/LoginPage/LoginPage.js';
+import HomePage from './views/HomePage/HomePage.jsx';
+import LoginPage from './views/LoginPage/LoginPage.jsx';
 import RegisterPage from './views/Auth/RegisterPage.jsx';
 import ForgotPasswordPage from './views/Auth/ForgotPasswordPage.jsx';
 import ResetPasswordPage from './views/Auth/ResetPasswordPage.jsx';
@@ -15,14 +15,14 @@ import ProtectedRoute from './components/ProtectedRoute.jsx';
 // Heavier demo and dashboard routes load on demand instead of bloating
 // the initial bundle every visitor downloads.
 const DashboardPage = React.lazy(() => import('./views/DashboardPage/DashboardPage.jsx'));
-const Components = React.lazy(() => import('./views/Components/Components.js'));
-const LandingPage = React.lazy(() => import('./views/LandingPage/LandingPage.js'));
-const ProfilePage = React.lazy(() => import('./views/ProfilePage/ProfilePage.js'));
+const Components = React.lazy(() => import('./views/Components/Components.jsx'));
+const LandingPage = React.lazy(() => import('./views/LandingPage/LandingPage.jsx'));
+const ProfilePage = React.lazy(() => import('./views/ProfilePage/ProfilePage.jsx'));
 import { AuthProvider } from './auth/AuthContext.jsx';
 
 import ScrollToTop from "components/ScrollTop/ScrollTop.js";
-import Header from "components/Header/Header.js";
-import HeaderLinks from "components/Header/HeaderLinks.js";
+import Header from "components/Header/Header.jsx";
+import HeaderLinks from "components/Header/HeaderLinks.jsx";
 import Footer from "components/Footer/HomeFooter.jsx";
 
 import "assets/scss/material-kit-react.scss";

@@ -10,19 +10,19 @@ import { makeStyles } from "@mui/styles";
 import Paint from "@mui/icons-material/FormatPaint";
 // core components
 
-import GridContainer from "components/Grid/GridContainer.js";
-import GridItem from "components/Grid/GridItem.js";
-import Button from "components/CustomButtons/Button.js";
+import GridContainer from "components/Grid/GridContainer.jsx";
+import GridItem from "components/Grid/GridItem.jsx";
+import Button from "components/CustomButtons/Button.jsx";
 
-import Parallax from "components/Parallax/Parallax.js";
+import Parallax from "components/Parallax/Parallax.jsx";
 
 import styles from "assets/jss/material-kit-react/views/landingPage.js";
 
 // Sections for this page
-import IntroSection from "./Sections/IntroSection.js";
-import WorkSection from "./Sections/WorkSection.js";
-import Examples from "./Sections/Examples.js";
-import Readme from "./Sections/Readme.js";
+import IntroSection from "./Sections/IntroSection.jsx";
+import WorkSection from "./Sections/WorkSection.jsx";
+import Examples from "./Sections/Examples.jsx";
+import Readme from "./Sections/Readme.jsx";
 
 import homeBg from "assets/img/sign.jpg";
 

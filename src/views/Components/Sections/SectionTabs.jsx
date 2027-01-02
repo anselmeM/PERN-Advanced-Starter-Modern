@@ -7,9 +7,9 @@ import Face from "@mui/icons-material/Face";
 import Chat from "@mui/icons-material/Chat";
 import Build from "@mui/icons-material/Build";
 // core components
-import GridContainer from "components/Grid/GridContainer.js";
-import GridItem from "components/Grid/GridItem.js";
-import CustomTabs from "components/CustomTabs/CustomTabs.js";
+import GridContainer from "components/Grid/GridContainer.jsx";
+import GridItem from "components/Grid/GridItem.jsx";
+import CustomTabs from "components/CustomTabs/CustomTabs.jsx";
 
 import styles from "assets/jss/material-kit-react/views/componentsSections/tabsStyle.js";
 

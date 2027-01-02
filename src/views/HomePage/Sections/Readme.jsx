@@ -7,14 +7,14 @@ import axios from 'axios';
 // @material-ui/icons
 
 // core components
-import GridContainer from "components/Grid/GridContainer.js";
-import GridItem from "components/Grid/GridItem.js";
-import Button from "components/CustomButtons/Button.js";
+import GridContainer from "components/Grid/GridContainer.jsx";
+import GridItem from "components/Grid/GridItem.jsx";
+import Button from "components/CustomButtons/Button.jsx";
 
 import defaultStyles from "assets/jss/material-kit-react/views/landingPageSections/workStyle.js";
 import { infoColor } from "assets/jss/material-kit-react.js";
 
-import markdownDefault from "../../../../README.md"
+import markdownDefault from "../../../../README.md?raw"
 
 const styles = {
   ...defaultStyles,

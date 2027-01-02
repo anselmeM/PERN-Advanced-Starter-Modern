@@ -5,8 +5,8 @@ import { makeStyles } from "@mui/styles";
 // @material-ui/icons
 
 // core components
-import GridContainer from "components/Grid/GridContainer.js";
-import GridItem from "components/Grid/GridItem.js";
+import GridContainer from "components/Grid/GridContainer.jsx";
+import GridItem from "components/Grid/GridItem.jsx";
 
 import PostRoute from "./PostRoute.jsx";
 import GetRoute from "./GetRoute.jsx";

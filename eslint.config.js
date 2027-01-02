@@ -51,7 +51,7 @@ module.exports = [
     }
   },
   {
-    files: ["eslint.config.js", "server/**/*.js", "webpack.config.js"],
+    files: ["eslint.config.js", "server/**/*.js"],
     languageOptions: {
       sourceType: "commonjs"
     }

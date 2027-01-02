@@ -6,12 +6,12 @@ This project preserves the useful demonstration pieces from the original starter
 
 ## Stack
 
-- Node.js 22+
+- Node.js 22.12+
 - PostgreSQL 18 (local Docker Compose setup)
 - Express 5
 - React 19 with Material UI 9
 - Redux 5
-- Webpack 5 and Babel
+- Vite 8, Sass 2 (Dart Sass module system), and React Fast Refresh
 - pg-promise
 - ESLint 9, Node's test runner, and GitHub Actions
 
@@ -27,7 +27,7 @@ npm run db:setup
 npm run dev
 ```
 
-Open `http://localhost:3001`. Webpack proxies `/api` requests to the Express server on `http://localhost:3000`.
+Open `http://localhost:3001`. Vite proxies `/api` requests to the Express server on `http://localhost:3000`.
 
 If Docker is unavailable, create a PostgreSQL database named `pern_starter`, copy `.env.example` to `.env`, and update its database settings.
 
@@ -123,7 +123,9 @@ The Express process serves `dist/` with Helmet headers, request size limits, API
 
 Dependabot opens weekly npm and GitHub Actions updates. CI runs lint, tests, the production build, and a dependency audit on Node.js 22 and 24, with a Postgres service for the database-backed integration tests.
 
-The HTML entry is emitted by a small `CopyHtmlPlugin` in `webpack.config.js` instead of `html-webpack-plugin`, because that plugin's transitive dependencies (`html-minifier-terser`, `pretty-error`, `renderkid`) carry unresolved audit advisories. Dependabot major bumps for `eslint` (plugins still cap peers at eslint 9) and `sass` (legacy color functions in the Material Kit SCSS) are ignored until those are migrated. The `js-yaml` override in `package.json` patches an audit finding in `eslint`/`webpack-cli`; remove it once they depend on js-yaml 4.3.3 or newer.
+The client builds with Vite (`vite.config.mjs`): index.html lives at the repo root, JSX files use the `.jsx` extension, and a small `resolveFromSrc` plugin keeps the original starter's bare `components/...` / `assets/...` imports working by resolving them from `src/` before `node_modules`. The Material Kit SCSS uses the Dart Sass module system (`@use "sass:color"`, `color.adjust`/`color.change`/`color.mix`) and compiles to identical CSS on Sass 1.109 and Sass 2.3. `sass` stays pinned to `^1.x` because Vite 8.4 declares an optional peer of `^1.70.0`; Vite 8.5 widens that peer to `^2.0.0`, so bump `sass` and `vite` together when 8.5 is stable (the Dependabot ignore on sass majors covers the gap).
+
+Dependabot major bumps for `eslint` are ignored (eslint-plugin-import, eslint-plugin-react and eslint-plugin-jsx-a11y still cap peers at eslint 9) until those plugins support 10. The `js-yaml` override in `package.json` patches an audit finding in `@eslint/eslintrc`; remove it once eslint depends on js-yaml 4.3.3 or newer.
 
 ## License and attribution
 

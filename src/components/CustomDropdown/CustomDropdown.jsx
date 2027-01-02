@@ -16,7 +16,7 @@ import Icon from "@mui/material/Icon";
 import Popper from "@mui/material/Popper";
 
 // core components
-import Button from "components/CustomButtons/Button.js";
+import Button from "components/CustomButtons/Button.jsx";
 
 import styles from "assets/jss/material-kit-react/components/customDropdownStyle.js";
 

@@ -6,9 +6,9 @@ import { makeStyles } from "@mui/styles";
 // @material-ui/icons
 import LocationOn from "@mui/icons-material/LocationOn";
 // core components
-import GridContainer from "components/Grid/GridContainer.js";
-import GridItem from "components/Grid/GridItem.js";
-import Card from "components/Card/Card.js";
+import GridContainer from "components/Grid/GridContainer.jsx";
+import GridItem from "components/Grid/GridItem.jsx";
+import Card from "components/Card/Card.jsx";
 
 import image1 from "assets/img/bg.jpg";
 import image2 from "assets/img/bg2.jpg";

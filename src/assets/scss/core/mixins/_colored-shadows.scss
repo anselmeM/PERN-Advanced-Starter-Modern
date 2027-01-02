@@ -1,3 +1,4 @@
+@use "sass:color";
 @mixin shadow-big() {
   box-shadow: 0 16px 38px -12px rgba(0, 0, 0, $bmd-shadow-penumbra-opacity * 4),
     0 4px 25px 0px rgba(0, 0, 0, $bmd-shadow-ambient-opacity),
@@ -19,13 +20,13 @@
 @mixin shadow-big-color($color) {
   // new box shadow optimized for Tables and Phones
   box-shadow: 0 5px 20px 0px rgba(0, 0, 0, 0.2),
-    0 13px 24px -11px rgba($color, 0.6);
+    0 13px 24px -11px color.change($color, $alpha: 0.6);
 }
 
 @mixin shadow-small-color($color) {
   // new box shadow optimized for Tablets and Phones
   box-shadow: 0 4px 20px 0px rgba(0, 0, 0, 0.14),
-    0 7px 10px -5px rgba($color, 0.4);
+    0 7px 10px -5px color.change($color, $alpha: 0.4);
 }
 
 @mixin shadow-navbar-color($color) {
@@ -36,7 +37,7 @@
       0 7px 10px -5px rgba(0, 0, 0, 0.15);
   } @else {
     box-shadow: 0 4px 20px 0px rgba(0, 0, 0, 0.14),
-      0 7px 12px -5px rgba($color, 0.46);
+      0 7px 12px -5px color.change($color, $alpha: 0.46);
   }
 }
 
@@ -71,33 +72,33 @@
 }
 
 @mixin shadow-2dp-color($color) {
-  box-shadow: 0 2px 2px 0 rgba($color, $bmd-shadow-penumbra-opacity),
-    0 3px 1px -2px rgba($color, $bmd-shadow-umbra-opacity),
-    0 1px 5px 0 rgba($color, $bmd-shadow-ambient-opacity);
+  box-shadow: 0 2px 2px 0 color.change($color, $alpha: $bmd-shadow-penumbra-opacity),
+    0 3px 1px -2px color.change($color, $alpha: $bmd-shadow-umbra-opacity),
+    0 1px 5px 0 color.change($color, $alpha: $bmd-shadow-ambient-opacity);
 }
 
 @mixin shadow-4dp-color($color) {
-  box-shadow: 0 4px 5px 0 rgba($color, $bmd-shadow-penumbra-opacity),
-    0 1px 10px 0 rgba($color, $bmd-shadow-ambient-opacity),
-    0 2px 4px -1px rgba($color, $bmd-shadow-umbra-opacity);
+  box-shadow: 0 4px 5px 0 color.change($color, $alpha: $bmd-shadow-penumbra-opacity),
+    0 1px 10px 0 color.change($color, $alpha: $bmd-shadow-ambient-opacity),
+    0 2px 4px -1px color.change($color, $alpha: $bmd-shadow-umbra-opacity);
 }
 
 @mixin shadow-8dp-color($color) {
-  box-shadow: 0 8px 10px 1px rgba($color, $bmd-shadow-penumbra-opacity),
+  box-shadow: 0 8px 10px 1px color.change($color, $alpha: $bmd-shadow-penumbra-opacity),
     0 3px 14px 2px rgba(0, 0, 0, $bmd-shadow-ambient-opacity),
-    0 5px 5px -3px rgba($color, $bmd-shadow-umbra-opacity);
+    0 5px 5px -3px color.change($color, $alpha: $bmd-shadow-umbra-opacity);
 }
 
 @mixin shadow-16dp-color($color) {
-  box-shadow: 0 16px 24px 2px rgba($color, $bmd-shadow-penumbra-opacity),
+  box-shadow: 0 16px 24px 2px color.change($color, $alpha: $bmd-shadow-penumbra-opacity),
     0 6px 30px 5px rgba(0, 0, 0, $bmd-shadow-ambient-opacity),
-    0 8px 10px -5px rgba($color, $bmd-shadow-umbra-opacity);
+    0 8px 10px -5px color.change($color, $alpha: $bmd-shadow-umbra-opacity);
 }
 
 @mixin button-shadow-color($color) {
-  box-shadow: 0 14px 26px -12px rgba($color, $bmd-shadow-penumbra-opacity * 3),
+  box-shadow: 0 14px 26px -12px color.change($color, $alpha: $bmd-shadow-penumbra-opacity * 3),
     0 4px 23px 0px rgba(0, 0, 0, $bmd-shadow-ambient-opacity),
-    0 8px 10px -5px rgba($color, $bmd-shadow-umbra-opacity);
+    0 8px 10px -5px color.change($color, $alpha: $bmd-shadow-umbra-opacity);
 }
 
 @mixin shadow-z-1() {
