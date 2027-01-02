@@ -1,7 +1,36 @@
 const path = require("path");
+const fs = require("fs");
 const webpack = require("webpack");
-const HtmlWebpackPlugin = require("html-webpack-plugin");
 const outputDirectory = "dist";
+
+// Minimal replacement for html-webpack-plugin: copies public/index.html into
+// dist with the bundle script injected, and copies the favicon. Avoids
+// html-webpack-plugin's transitive dependencies (html-minifier-terser,
+// pretty-error, renderkid) which carry unresolved audit advisories.
+class CopyHtmlPlugin {
+  apply(compiler) {
+    compiler.hooks.thisCompilation.tap("CopyHtmlPlugin", (compilation) => {
+      compilation.hooks.processAssets.tap(
+        {
+          name: "CopyHtmlPlugin",
+          stage: webpack.Compiler.PROCESS_ASSETS_STAGE_ADDITIONAL,
+        },
+        () => {
+          const html = fs
+            .readFileSync(path.join(__dirname, "public/index.html"), "utf8")
+            .replace("</body>", '  <script src="/bundle.js"></script>\n  </body>');
+          compilation.emitAsset("index.html", new webpack.sources.RawSource(html));
+          compilation.emitAsset(
+            "favicon.ico",
+            new webpack.sources.RawSource(
+              fs.readFileSync(path.join(__dirname, "public/favicon.ico"))
+            )
+          );
+        }
+      );
+    });
+  }
+}
 
 module.exports = {
   entry: "./src/index.js",
@@ -30,7 +59,6 @@ module.exports = {
                 silenceDeprecations: [
                   "import",
                   "global-builtin",
-                  "slash-div",
                   "color-functions"
                 ]
               }
@@ -73,10 +101,7 @@ module.exports = {
     ]
   },
   plugins: [
-    new HtmlWebpackPlugin({
-      template: "./public/index.html",
-      favicon: "./public/favicon.ico"
-    }),
+    new CopyHtmlPlugin(),
     // The app never sets a non-English moment locale; skip ~130 locale
     // files that moment's context require would otherwise bundle.
     new webpack.IgnorePlugin({

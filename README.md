@@ -121,7 +121,9 @@ The Express process serves `dist/` with Helmet headers, request size limits, API
 
 ## Maintenance
 
-Dependabot opens weekly npm and GitHub Actions updates. CI runs lint, tests, the production build, and a dependency audit on Node.js 22 and 24, with a Postgres service for the database-backed integration tests. The `css-what` and `nth-check` pins in `package.json` `overrides` patch audit findings in the abandoned `pretty-error` chain under `html-webpack-plugin`; remove them once upstream ships fixed releases and `npm audit` stays clean.
+Dependabot opens weekly npm and GitHub Actions updates. CI runs lint, tests, the production build, and a dependency audit on Node.js 22 and 24, with a Postgres service for the database-backed integration tests.
+
+The HTML entry is emitted by a small `CopyHtmlPlugin` in `webpack.config.js` instead of `html-webpack-plugin`, because that plugin's transitive dependencies (`html-minifier-terser`, `pretty-error`, `renderkid`) carry unresolved audit advisories. Dependabot major bumps for `eslint` (plugins still cap peers at eslint 9) and `sass` (legacy color functions in the Material Kit SCSS) are ignored until those are migrated. The `js-yaml` override in `package.json` patches an audit finding in `eslint`/`webpack-cli`; remove it once they depend on js-yaml 4.3.3 or newer.
 
 ## License and attribution
 

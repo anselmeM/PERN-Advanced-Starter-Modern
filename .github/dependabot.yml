@@ -9,6 +9,16 @@ updates:
         dependency-type: production
       development:
         dependency-type: development
+    ignore:
+      # eslint-plugin-import, eslint-plugin-react and eslint-plugin-jsx-a11y
+      # still cap their peer range at eslint 9. Revisit once they support 10.
+      - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@eslint/js"
+        update-types: ["version-update:semver-major"]
+      # sass 2 removed legacy color functions used by the Material Kit SCSS.
+      - dependency-name: "sass"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
